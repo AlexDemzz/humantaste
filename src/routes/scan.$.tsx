@@ -131,7 +131,15 @@ const ScanMeta = ({
   return (
     <>
       <p className="text-sm tabular-nums">
-        {patterns} of {result.signals.length} patterns found.{" "}
+        <a
+          className="text-link"
+          href={result.url}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {result.slug}
+        </a>{" "}
+        · {patterns} of {result.signals.length} patterns found.{" "}
         {result.notes.length > 0 && `${result.notes.join(" ")} `}Scored{" "}
         <time dateTime={result.analyzedAt}>{scoredAt(result)}</time>.{" "}
         <button

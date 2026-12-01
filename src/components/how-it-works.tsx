@@ -1,10 +1,14 @@
-import { Link } from "@tanstack/react-router";
-
 import { JEV_MAX_POINTS, OWN_FACE_POINTS } from "@/lib/score";
 
 export const HowItWorks = () => (
-  <footer id="how" className="flex scroll-mt-8 flex-col gap-4">
-    <h2 className="text-foreground font-semibold">How it works</h2>
+  <section
+    id="how"
+    aria-labelledby="how-title"
+    className="flex scroll-mt-8 flex-col gap-4"
+  >
+    <h2 id="how-title" className="text-foreground font-semibold">
+      How it works
+    </h2>
     <div className="flex flex-col gap-2 text-sm">
       <p>
         humantaste looks for the patterns AI generators reach for when nobody
@@ -21,14 +25,6 @@ export const HowItWorks = () => (
         {OWN_FACE_POINTS}. Nothing else moves the score, so you can redo the sum
         from any report.
       </p>
-      <nav aria-label="Site information" className="flex gap-4 pt-2">
-        <Link className="text-link" to="/contact">
-          Contact
-        </Link>
-        <Link className="text-link" to="/privacy">
-          Privacy
-        </Link>
-      </nav>
     </div>
-  </footer>
+  </section>
 );

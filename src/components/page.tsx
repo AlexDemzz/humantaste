@@ -1,16 +1,18 @@
 import type { ReactNode } from "react";
 
-import { HowItWorks } from "@/components/how-it-works";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { cn } from "@/lib/utils";
 
-/** The one column every page sits in. A page that opens on the statement keeps it close under the header, as one block. */
+/** The one column every page sits in. A page that opens on the statement keeps it close under the header, as one block. Only the report explains the method in its footer. */
 export const Page = ({
   children,
   opensOnStatement = false,
+  methodology = false,
 }: {
   children: ReactNode;
   opensOnStatement?: boolean;
+  methodology?: boolean;
 }) => (
   <div className="grid min-h-svh grid-cols-1">
     <div
@@ -24,7 +26,7 @@ export const Page = ({
         <SiteHeader />
         <main className="flex flex-col gap-12">{children}</main>
       </div>
-      <HowItWorks />
+      <SiteFooter methodology={methodology} />
     </div>
   </div>
 );

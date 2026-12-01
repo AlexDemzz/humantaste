@@ -318,7 +318,7 @@ const Scan = () => {
 const ScanPage = () => {
   const { slug } = Route.useLoaderData();
   return (
-    <Page>
+    <Page methodology>
       <Scan key={slug} />
     </Page>
   );

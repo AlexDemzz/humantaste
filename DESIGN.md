@@ -100,7 +100,7 @@ One reading column on white. The logo and the GitHub button, a one-sentence stat
 
 ## Typography
 
-- System UI stack for everything people read. The reference sets Inter; humantaste keeps the system face because a page set in Inter alone is one of the patterns it scores down.
+- San Francisco on macOS and iOS, Geist Variable everywhere else, then the system UI stack. The reference sets Inter; humantaste stays off it because a page set in Inter alone is one of the patterns it scores down.
 - Kanit Black Italic is the display face, kept to one job: the score on the card.
 - The wordmark is Poppins Medium, outlined in `src/lib/logo.ts`, so the site loads no Poppins.
 - 16px is the reading size; the home statement steps up to 20px. Controls, row cards, metadata and the footer's paragraphs are 14px; evidence is 12px monospace.

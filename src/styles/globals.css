@@ -57,9 +57,7 @@
 }
 
 @theme inline {
-  /* macOS and iOS keep San Francisco; every other platform gets Geist. */
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, "Geist Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --font-display: "Kanit", var(--font-sans);
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -151,6 +149,30 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  /* Geist tightened 1% from 16px up, untouched below. Each element computes
+     it from its own size; a tracking utility, and the text inside it, keep
+     their own, and monospace stays at 0. */
+  :where(body, body *):not(
+      [class*="tracking-"],
+      [class*="tracking-"] *,
+      .font-display,
+      .font-display *,
+      .font-mono,
+      .font-mono *,
+      code,
+      code *,
+      kbd,
+      kbd *,
+      samp,
+      samp *,
+      pre,
+      pre *
+    ) {
+    letter-spacing: min(0px, max(-0.01em, (15px - 1em) * 100));
+  }
+  :where(.font-mono, code, kbd, samp, pre) {
+    letter-spacing: normal;
   }
 
   html {
